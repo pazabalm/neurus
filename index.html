@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurus Tecnología — Inteligencia de Negocios & Desarrollo de Software</title>
+    <meta name="description" content="Asesoría especializada en Inteligencia de Negocios, Ciencia de Datos, Intranet Corporativa e Implementación de ERP para empresas e instituciones educativas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --orange:       #F7941D;
+            --orange-dark:  #D97B10;
+            --orange-light: #FFA94D;
+            --orange-pale:  #FFF3E0;
+            --dark:         #0F1117;
+            --dark2:        #1A1D2E;
+            --dark3:        #252836;
+            --text:         #1A1A2A;
+            --text-light:   #6B7280;
+            --white:        #FFFFFF;
+            --gray-light:   #F8F9FA;
+            --gradient:     linear-gradient(135deg,#F7941D 0%,#E05C00 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 1.2rem 0; transition: all .3s ease; background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(15,17,23,.96); backdrop-filter: blur(12px);
+            padding: .8rem 0; box-shadow: 0 2px 20px rgba(0,0,0,.4);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: .8rem; text-decoration: none;
+        }
+        .nav-logo img { height: 52px; width: auto; }
+        .logo-fallback { display: flex; flex-direction: column; line-height: 1; }
+        .logo-fallback .ln1 { font-size: 1.5rem; font-weight: 900; color: var(--orange); letter-spacing: 3px; }
+        .logo-fallback .ln2 { font-size: .5rem; font-weight: 400; color: #aaa; letter-spacing: 5px; }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-menu a {
+            color: #ccc; text-decoration: none; font-size: .9rem; font-weight: 500;
+            transition: color .3s; position: relative;
+        }
+        .nav-menu a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--orange); transition: width .3s;
+        }
+        .nav-menu a:hover { color: var(--orange); }
+        .nav-menu a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gradient) !important; color: white !important;
+            padding: .5rem 1.5rem !important; border-radius: 25px !important;
+            box-shadow: 0 4px 12px rgba(247,148,29,.35) !important;
+        }
+        .nav-cta::after { display: none !important; }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; padding: 5px; background: none; border: none;
+        }
+        .hamburger span { display: block; width: 25px; height: 2px; background: var(--orange); transition: all .3s; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; background: var(--dark);
+            position: relative; display: flex; align-items: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 70% 50%, rgba(247,148,29,.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 15% 80%, rgba(247,148,29,.1) 0%, transparent 50%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(247,148,29,.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(247,148,29,.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 25s linear infinite;
+        }
+        @keyframes gridMove { to { transform: translateY(60px); } }
+        .particles { position: absolute; inset: 0; pointer-events: none; }
+        .particle {
+            position: absolute; background: var(--orange); border-radius: 50%; opacity: 0;
+            animation: floatUp var(--d) ease-in-out var(--dl) infinite;
+        }
+        @keyframes floatUp {
+            0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+            10%  { opacity: .7; }
+            90%  { opacity: .2; }
+            100% { opacity: 0; transform: translateY(-80px) scale(1); }
+        }
+        .hero-container {
+            max-width: 1200px; margin: 0 auto; padding: 100px 2rem 4rem;
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .6rem;
+            background: rgba(247,148,29,.12); border: 1px solid rgba(247,148,29,.3);
+            color: var(--orange); padding: .4rem 1rem; border-radius: 25px;
+            font-size: .8rem; font-weight: 600; margin-bottom: 1.5rem;
+            animation: fadeUp .6s ease both;
+        }
+        .hero-badge i { animation: pulse 2s ease infinite; }
+        @keyframes pulse { 50% { opacity: .4; transform: scale(1.3); } }
+        .hero-title {
+            font-size: 3.4rem; font-weight: 800; color: var(--white);
+            line-height: 1.1; margin-bottom: 1.5rem;
+            animation: fadeUp .6s ease .15s both;
+        }
+        .hero-title span { color: var(--orange); }
+        .hero-desc {
+            color: #9CA3AF; font-size: 1.05rem; margin-bottom: 2.5rem;
+            animation: fadeUp .6s ease .3s both;
+        }
+        .hero-actions {
+            display: flex; gap: 1rem; flex-wrap: wrap;
+            animation: fadeUp .6s ease .45s both;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeRight { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+
+        .btn-primary {
+            background: var(--gradient); color: white; padding: .9rem 2rem;
+            border-radius: 50px; text-decoration: none; font-weight: 700; font-size: .95rem;
+            transition: all .3s; box-shadow: 0 4px 18px rgba(247,148,29,.45);
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(247,148,29,.55); }
+        .btn-secondary {
+            background: transparent; color: white; padding: .9rem 2rem;
+            border-radius: 50px; text-decoration: none; font-weight: 600; font-size: .95rem;
+            border: 2px solid rgba(255,255,255,.2); transition: all .3s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+        /* Hero dashboard widget */
+        .hero-visual { animation: fadeRight .8s ease .3s both; }
+        .hero-dashboard {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 22px; padding: 1.8rem;
+            backdrop-filter: blur(12px);
+        }
+        .dash-header { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+        .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dash-dot:nth-child(1) { background: #ff5f57; }
+        .dash-dot:nth-child(2) { background: #febc2e; }
+        .dash-dot:nth-child(3) { background: #28c840; }
+        .dash-title { color: #6B7280; font-size: .78rem; margin-left: auto; }
+        .dash-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+        .dash-card {
+            background: rgba(255,255,255,.05); border-radius: 12px;
+            padding: 1rem; border: 1px solid rgba(255,255,255,.07);
+        }
+        .dash-card .val { font-size: 1.7rem; font-weight: 800; color: var(--orange); }
+        .dash-card .lbl { font-size: .7rem; color: #6B7280; }
+        .dash-card .trnd { font-size: .7rem; color: #10B981; margin-top: .2rem; }
+        .dash-chart {
+            background: rgba(255,255,255,.03); border-radius: 12px;
+            padding: 1rem 1rem .5rem; height: 110px;
+            display: flex; align-items: flex-end; gap: 5px;
+        }
+        .bar {
+            flex: 1; border-radius: 3px 3px 0 0; background: rgba(247,148,29,.35);
+            transition: all .3s;
+        }
+        .bar:nth-child(odd) { background: rgba(247,148,29,.65); }
+        .bar:hover { background: var(--orange); }
+
+        .scroll-hint {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: .4rem;
+            color: #4B5563; font-size: .72rem; animation: bounce 2s ease infinite;
+        }
+        @keyframes bounce { 50% { transform: translateX(-50%) translateY(7px); } }
+
+        /* ── MARQUEE STRIP ── */
+        .strip { background: var(--dark2); padding: 1.5rem 0; overflow: hidden; }
+        .strip-track {
+            display: flex; gap: 3rem; white-space: nowrap;
+            animation: marquee 22s linear infinite; width: max-content;
+        }
+        .strip-item { color: #3D4452; font-weight: 700; font-size: .9rem; letter-spacing: 1px; text-transform: uppercase; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* ── SECTION BASE ── */
+        section { padding: 6rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: .5rem;
+            color: var(--orange); font-size: .8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: .8rem;
+        }
+        .section-tag::before { content: ''; width: 28px; height: 2px; background: var(--orange); }
+        .section-title { font-size: 2.4rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .section-title.light { color: var(--white); }
+        .section-sub { font-size: 1rem; color: var(--text-light); max-width: 600px; }
+        .section-sub.light { color: #9CA3AF; }
+        .tc { text-align: center; }
+        .tc .section-sub { margin: 0 auto; }
+        .tc .section-tag { justify-content: center; }
+        .tc .section-tag::before { display: none; }
+        .tc .section-tag::after { content: ''; width: 28px; height: 2px; background: var(--orange); }
+
+        /* ── SERVICES ── */
+        .services { background: var(--gray-light); }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 1.5rem; margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--white); border-radius: 20px; padding: 2.5rem 2rem;
+            position: relative; overflow: hidden; transition: all .4s ease;
+            border: 1px solid #E5E7EB; cursor: pointer;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--gradient); transform: scaleX(0); transition: transform .4s;
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.1); border-color: transparent; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .svc-icon {
+            width: 62px; height: 62px; background: var(--orange-pale); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--orange); margin-bottom: 1.4rem; transition: all .3s;
+        }
+        .service-card:hover .svc-icon { background: var(--gradient); color: white; transform: scale(1.1); }
+        .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .7rem; }
+        .service-card p { font-size: .88rem; color: var(--text-light); line-height: 1.75; }
+        .svc-link {
+            display: inline-flex; align-items: center; gap: .5rem;
+            color: var(--orange); font-size: .84rem; font-weight: 600;
+            margin-top: 1.2rem; text-decoration: none; transition: gap .3s;
+        }
+        .service-card:hover .svc-link { gap: .9rem; }
+
+        /* ── ABOUT ── */
+        .about { background: var(--dark); position: relative; overflow: hidden; }
+        .about::before {
+            content: ''; position: absolute; top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(247,148,29,.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-features { display: flex; flex-direction: column; gap: 1.2rem; margin: 1.5rem 0 2rem; }
+        .about-feature { display: flex; align-items: flex-start; gap: 1rem; }
+        .feat-icon {
+            width: 42px; height: 42px; border-radius: 11px;
+            background: rgba(247,148,29,.13); display: flex; align-items: center;
+            justify-content: center; color: var(--orange); font-size: 1rem; flex-shrink: 0;
+        }
+        .feat-text h4 { color: var(--white); font-weight: 600; font-size: .95rem; margin-bottom: .15rem; }
+        .feat-text p { color: #6B7280; font-size: .84rem; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .stat-card {
+            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 20px; padding: 2.2rem; text-align: center; transition: all .3s;
+        }
+        .stat-card:hover { background: rgba(247,148,29,.1); border-color: rgba(247,148,29,.3); }
+        .stat-number { font-size: 3rem; font-weight: 900; color: var(--orange); line-height: 1; display: block; }
+        .stat-label { color: #9CA3AF; font-size: .82rem; margin-top: .5rem; }
+
+        /* ── SPECIALIZATIONS ── */
+        .specializations { background: var(--white); }
+        .spec-tabs {
+            display: flex; margin: 3rem 0 2rem; border-radius: 14px;
+            overflow: hidden; border: 1px solid #E5E7EB;
+        }
+        .spec-tab {
+            flex: 1; padding: 1rem 1.2rem; background: var(--white); border: none;
+            cursor: pointer; font-family: 'Poppins',sans-serif; font-size: .88rem;
+            font-weight: 600; color: var(--text-light); transition: all .3s;
+            display: flex; align-items: center; justify-content: center; gap: .5rem;
+        }
+        .spec-tab.active { background: var(--gradient); color: white; }
+        .spec-tab:not(.active):hover { background: var(--orange-pale); color: var(--orange); }
+        .spec-panel { display: none; }
+        .spec-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .spec-content h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+        .spec-content p { color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.75; }
+        .spec-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+        .spec-list li { display: flex; align-items: flex-start; gap: .8rem; font-size: .9rem; }
+        .spec-list li i { color: var(--orange); margin-top: 3px; flex-shrink: 0; }
+        .spec-visual {
+            background: var(--gray-light); border-radius: 22px; padding: 2rem;
+        }
+        .spec-img {
+            width: 100%; border-radius: 14px; background: var(--dark2);
+            aspect-ratio: 4/3; display: flex; align-items: center;
+            justify-content: center; color: var(--orange); font-size: 5rem;
+        }
+        .spec-quote {
+            margin-top: 1rem; color: var(--text-light);
+            font-size: .82rem; font-style: italic; line-height: 1.6;
+        }
+
+        /* ── PROCESS ── */
+        .process { background: var(--gray-light); }
+        .process-steps {
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 2rem; margin-top: 3.5rem; position: relative;
+        }
+        .process-steps::before {
+            content: ''; position: absolute; top: 34px; left: 12%; right: 12%;
+            height: 2px; background: linear-gradient(to right, var(--orange), var(--orange-dark));
+        }
+        .step { text-align: center; position: relative; z-index: 1; }
+        .step-num {
+            width: 68px; height: 68px; border-radius: 50%;
+            background: var(--white); border: 3px solid var(--orange);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.4rem; font-size: 1.25rem; font-weight: 800; color: var(--orange);
+            box-shadow: 0 0 0 8px var(--gray-light); transition: all .3s;
+        }
+        .step:hover .step-num {
+            background: var(--gradient); color: white; border-color: transparent;
+            box-shadow: 0 0 0 8px var(--gray-light), 0 6px 22px rgba(247,148,29,.45);
+        }
+        .step h4 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+        .step p { font-size: .84rem; color: var(--text-light); }
+
+        /* ── CASES ── */
+        .cases { background: var(--dark2); }
+        .cases-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3rem; }
+        .case-card {
+            background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 20px; padding: 2rem; transition: all .3s; position: relative; overflow: hidden;
+        }
+        .case-card::after {
+            content: '"'; position: absolute; top: .5rem; right: 1.2rem;
+            font-size: 6rem; color: rgba(247,148,29,.08); font-family: Georgia,serif; line-height: 1;
+        }
+        .case-card:hover { border-color: rgba(247,148,29,.35); background: rgba(247,148,29,.06); transform: translateY(-5px); }
+        .case-sector {
+            display: inline-block; background: rgba(247,148,29,.15); color: var(--orange);
+            padding: .3rem .8rem; border-radius: 20px; font-size: .73rem; font-weight: 600; margin-bottom: .8rem;
+        }
+        .case-card h3 { color: var(--white); font-size: 1.1rem; margin-bottom: .7rem; }
+        .case-card p { color: #6B7280; font-size: .84rem; line-height: 1.7; margin-bottom: 1.5rem; }
+        .case-results { display: flex; gap: 1.5rem; }
+        .case-result { text-align: center; }
+        .case-result .num { display: block; font-size: 1.4rem; font-weight: 800; color: var(--orange); }
+        .case-result .desc { font-size: .68rem; color: #6B7280; }
+
+        /* ── TECHNOLOGIES ── */
+        .technologies { background: var(--white); }
+        .tech-grid {
+            display: grid; grid-template-columns: repeat(6,1fr);
+            gap: 1.2rem; margin-top: 3rem;
+        }
+        .tech-item {
+            background: var(--gray-light); border-radius: 16px; padding: 1.5rem 1rem;
+            text-align: center; transition: all .3s; border: 2px solid transparent; cursor: default;
+        }
+        .tech-item:hover { border-color: var(--orange); background: var(--orange-pale); transform: translateY(-4px); }
+        .tech-item i { font-size: 2rem; color: var(--text-light); margin-bottom: .5rem; display: block; transition: color .3s; }
+        .tech-item:hover i { color: var(--orange); }
+        .tech-item span { font-size: .73rem; font-weight: 600; color: var(--text-light); }
+
+        /* ── CTA BAND ── */
+        .cta-band {
+            background: var(--gradient); padding: 5rem 0;
+            position: relative; overflow: hidden;
+        }
+        .cta-band::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .cta-inner { text-align: center; position: relative; z-index: 1; }
+        .cta-inner h2 { font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: .8rem; }
+        .cta-inner p { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 2rem; }
+        .btn-white {
+            background: white; color: var(--orange); padding: 1rem 2.5rem;
+            border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem;
+            transition: all .3s; display: inline-flex; align-items: center; gap: .6rem;
+            box-shadow: 0 4px 18px rgba(0,0,0,.15);
+        }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        /* ── CONTACT ── */
+        .contact { background: var(--dark); position: relative; overflow: hidden; }
+        .contact::before {
+            content: ''; position: absolute; bottom: -200px; left: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(247,148,29,.08) 0%, transparent 70%);
+        }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; position: relative; z-index: 1; }
+        .contact-info h3 { color: var(--white); font-size: 1.9rem; font-weight: 700; margin-bottom: 1rem; }
+        .contact-info > p { color: #9CA3AF; margin-bottom: 2rem; line-height: 1.75; }
+        .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; }
+        .ci-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: rgba(247,148,29,.14); display: flex; align-items: center;
+            justify-content: center; color: var(--orange); font-size: 1rem; flex-shrink: 0;
+        }
+        .ci-text span { display: block; font-size: .73rem; color: #6B7280; }
+        .ci-text strong { color: var(--white); font-size: .9rem; }
+        .social-row { display: flex; gap: .8rem; margin-top: 2rem; }
+        .social-link {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(255,255,255,.06); display: flex; align-items: center;
+            justify-content: center; color: #6B7280; font-size: .9rem;
+            text-decoration: none; transition: all .3s;
+        }
+        .social-link:hover { background: var(--orange); color: white; transform: translateY(-2px); }
+        .contact-form {
+            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+            border-radius: 24px; padding: 2.5rem;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label { display: block; color: #9CA3AF; font-size: .82rem; margin-bottom: .4rem; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px; padding: .8rem 1rem; color: var(--white);
+            font-family: 'Poppins',sans-serif; font-size: .88rem; outline: none; transition: border-color .3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--orange); }
+        .form-group select option { background: var(--dark2); color: white; }
+        .form-group textarea { resize: vertical; min-height: 95px; }
+        .form-submit {
+            background: var(--gradient); color: white; border: none;
+            padding: 1rem 2.5rem; border-radius: 50px;
+            font-family: 'Poppins',sans-serif; font-size: .95rem; font-weight: 700;
+            cursor: pointer; transition: all .3s; width: 100%;
+            box-shadow: 0 4px 18px rgba(247,148,29,.45);
+        }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(247,148,29,.55); }
+
+        /* ── FOOTER ── */
+        .footer { background: #080910; padding: 5rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand p { color: #4B5563; font-size: .84rem; line-height: 1.7; margin: 1rem 0 1.5rem; }
+        .footer-col h4 { color: var(--white); font-size: .92rem; font-weight: 700; margin-bottom: 1.2rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+        .footer-links a { color: #4B5563; text-decoration: none; font-size: .84rem; transition: color .3s; }
+        .footer-links a:hover { color: var(--orange); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.05); padding-top: 2rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-bottom p { color: #374151; font-size: .78rem; }
+        .footer-bottom span { color: var(--orange); }
+
+        /* ── FLOATING ── */
+        .wa-btn {
+            position: fixed; bottom: 1.8rem; right: 1.8rem;
+            width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.6rem; text-decoration: none; z-index: 999;
+            box-shadow: 0 4px 16px rgba(37,211,102,.5); transition: transform .3s;
+            animation: waPulse 3s ease infinite;
+        }
+        @keyframes waPulse {
+            0%,100% { box-shadow: 0 4px 16px rgba(37,211,102,.5); }
+            50%      { box-shadow: 0 4px 28px rgba(37,211,102,.75); }
+        }
+        .wa-btn:hover { transform: scale(1.12); }
+        .top-btn {
+            position: fixed; bottom: 5.2rem; right: 1.8rem;
+            width: 46px; height: 46px; background: var(--orange); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: .9rem; border: none; cursor: pointer; z-index: 999;
+            opacity: 0; pointer-events: none; transition: all .3s;
+            box-shadow: 0 4px 14px rgba(247,148,29,.5);
+        }
+        .top-btn.show { opacity: 1; pointer-events: all; }
+        .top-btn:hover { background: var(--orange-dark); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:1024px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr 1fr; }
+            .process-steps::before { display: none; }
+            .cases-grid { grid-template-columns: 1fr 1fr; }
+            .tech-grid { grid-template-columns: repeat(4,1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+        @media (max-width:768px) {
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .nav-menu.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--dark); align-items: center; justify-content: center;
+                gap: 2rem; z-index: 1001;
+            }
+            .nav-menu.open a { font-size: 1.4rem; }
+            .hero-title { font-size: 2.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .spec-panel.active { grid-template-columns: 1fr; }
+            .spec-tabs { flex-direction: column; }
+            .cases-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: repeat(3,1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .cta-inner h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#inicio" class="nav-logo">
+            <img src="logo.png" alt="Neurus Tecnología"
+                 onerror="this.style.display='none';document.querySelector('.logo-fallback').style.display='flex';">
+            <div class="logo-fallback" style="display:none;">
+                <span class="ln1">NEURUS</span>
+                <span class="ln2">TECNOLOGÍA</span>
+            </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#especializaciones">Especialización</a></li>
+            <li><a href="#casos">Casos de Éxito</a></li>
+            <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+        </ul>
+        <button class="hamburger" id="hmbg" onclick="toggleMenu()" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-container">
+        <!-- LEFT -->
+        <div>
+            <div class="hero-badge"><i class="fas fa-circle" style="font-size:.5rem;"></i> Inteligencia de Negocios & Tecnología</div>
+            <h1 class="hero-title">
+                Transformamos datos en<br><span>decisiones inteligentes</span>
+            </h1>
+            <p class="hero-desc">
+                Somos expertos en Inteligencia de Negocios, Ciencia de Datos y Desarrollo de Software.
+                Integramos sus sistemas y llevamos la información correcta a quienes toman decisiones.
+            </p>
+            <div class="hero-actions">
+                <a href="#contacto" class="btn-primary"><i class="fas fa-comments"></i> Solicitar Asesoría</a>
+                <a href="#servicios" class="btn-secondary"><i class="fas fa-grid-2"></i> Ver Servicios</a>
+            </div>
+        </div>
+        <!-- RIGHT: dashboard mockup -->
+        <div class="hero-visual">
+            <div class="hero-dashboard">
+                <div class="dash-header">
+                    <div class="dash-dot"></div><div class="dash-dot"></div><div class="dash-dot"></div>
+                    <span class="dash-title">Panel Ejecutivo — Tiempo Real</span>
+                </div>
+                <div class="dash-cards">
+                    <div class="dash-card"><div class="val">+47%</div><div class="lbl">Eficiencia</div><div class="trnd">↑ vs año anterior</div></div>
+                    <div class="dash-card"><div class="val">98%</div><div class="lbl">Satisfacción</div><div class="trnd">↑ clientes activos</div></div>
+                    <div class="dash-card"><div class="val">2.4x</div><div class="lbl">ROI promedio</div><div class="trnd">↑ retorno inversión</div></div>
+                    <div class="dash-card"><div class="val">15+</div><div class="lbl">Proyectos</div><div class="trnd">↑ entregados</div></div>
+                </div>
+                <div class="dash-chart" id="dashChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-hint">
+        <span>Descubrir</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- ═══════ MARQUEE ═══════ -->
+<div class="strip">
+    <div class="strip-track" id="stripTrack">
+        <span class="strip-item">• Instituciones Educativas</span>
+        <span class="strip-item">• Empresas de Servicios</span>
+        <span class="strip-item">• Retail &amp; Comercio</span>
+        <span class="strip-item">• Sector Salud</span>
+        <span class="strip-item">• Recursos Humanos</span>
+        <span class="strip-item">• Sector Financiero</span>
+        <span class="strip-item">• Manufactura</span>
+        <span class="strip-item">• Instituciones Educativas</span>
+        <span class="strip-item">• Empresas de Servicios</span>
+        <span class="strip-item">• Retail &amp; Comercio</span>
+        <span class="strip-item">• Sector Salud</span>
+        <span class="strip-item">• Recursos Humanos</span>
+        <span class="strip-item">• Sector Financiero</span>
+        <span class="strip-item">• Manufactura</span>
+    </div>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="services" id="servicios">
+    <div class="container">
+        <div class="tc" data-aos="fade-up">
+            <div class="section-tag">Lo que hacemos</div>
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-sub">Soluciones integrales para impulsar la competitividad de su empresa con información en tiempo real y sistemas integrados.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="svc-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Inteligencia de Negocios (BI)</h3>
+                <p>Desarrollamos Cuadros de Mando Integral (CMI) que integran sus datos dispersos en dashboards visuales para la toma de decisiones estratégicas en tiempo real.</p>
+                <a href="#contacto" class="svc-link">Conocer más <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="130">
+                <div class="svc-icon"><i class="fas fa-brain"></i></div>
+                <h3>Ciencia de Datos</h3>
+                <p>Transformamos sus datos dispersos en información procesada y valiosa. Análisis avanzado, modelado predictivo e integración de múltiples fuentes de datos.</p>
+                <a href="#contacto" class="svc-link">Conocer más <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="180">
+                <div class="svc-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Intranet Corporativa</h3>
+                <p>Integramos su ERP, sistema académico, gestión documental y más en una sola plataforma web con roles de acceso e indicadores configurados a su medida.</p>
+                <a href="#contacto" class="svc-link">Conocer más <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="svc-icon"><i class="fas fa-cogs"></i></div>
+                <h3>Implementación ERP</h3>
+                <p>Asesoramos e implementamos sistemas ERP adaptados a su industria. Integramos Manager, Softland y otras plataformas con sus sistemas existentes sin perder datos.</p>
+                <a href="#contacto" class="svc-link">Conocer más <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="180">
+                <div class="svc-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Análisis Educacional</h3>
+                <p>Especialización en instituciones educativas: integración de sistemas académicos, matrículas, presupuesto y KPIs en una plataforma SIGAD centralizada.</p>
+                <a href="#contacto" class="svc-link">Conocer más <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="nosotros">
+    <div class="container">
+        <div class="about-grid">
+            <div data-aos="fade-right">
+                <div class="section-tag">Quiénes somos</div>
+                <h2 class="section-title light">Expertos en convertir información en ventaja competitiva</h2>
+                <p class="section-sub light">Empresa de asesoría tecnológica con foco en la integración de sistemas, inteligencia de negocios y soluciones a medida para organizaciones que necesitan tomar mejores decisiones.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="feat-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="feat-text">
+                            <h4>Integración de Sistemas</h4>
+                            <p>Unimos sus islas de información en un solo aplicativo web inteligente y ordenado.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="feat-text">
+                            <h4>Seguridad y Roles de Acceso</h4>
+                            <p>Cada usuario ve únicamente la información que le corresponde según su perfil.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <div class="feat-text">
+                            <h4>Indicadores en Tiempo Real</h4>
+                            <p>Dashboards e indicadores actualizados para la toma de decisiones oportuna.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="feat-text">
+                            <h4>Gestión de Proyectos</h4>
+                            <p>Con herramientas especializadas aseguramos fechas y calidad en cada entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#contacto" class="btn-primary"><i class="fas fa-user-tie"></i> Hablar con un experto</a>
+            </div>
+            <div class="stats-grid" data-aos="fade-left">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Proyectos completados</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="8">0</span>
+                    <span class="stat-label">Años de experiencia</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="98">0</span>
+                    <span class="stat-label">% satisfacción clientes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="5">0</span>
+                    <span class="stat-label">Sectores atendidos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ SPECIALIZATIONS ═══════ -->
+<section class="specializations" id="especializaciones">
+    <div class="container">
+        <div class="tc" data-aos="fade-up">
+            <div class="section-tag">Áreas de especialización</div>
+            <h2 class="section-title">Soluciones por industria</h2>
+            <p class="section-sub">Experiencia comprobada en sectores que demandan integración de datos complejos y toma de decisiones ágil.</p>
+        </div>
+
+        <div class="spec-tabs">
+            <button class="spec-tab active" onclick="showTab('edu',this)"><i class="fas fa-graduation-cap"></i> Educación</button>
+            <button class="spec-tab" onclick="showTab('emp',this)"><i class="fas fa-briefcase"></i> Empresas</button>
+            <button class="spec-tab" onclick="showTab('sal',this)"><i class="fas fa-heartbeat"></i> Salud</button>
+            <button class="spec-tab" onclick="showTab('ret',this)"><i class="fas fa-shopping-cart"></i> Retail</button>
+        </div>
+
+        <div class="spec-panel active" id="tab-edu">
+            <div class="spec-content" data-aos="fade-right">
+                <h3>Sistemas Educacionales</h3>
+                <p>Las instituciones educativas acumulan datos en múltiples sistemas: ERP contable, plataformas académicas, e-Learning y gestión documental. Nuestra especialización es integrarlos en una Intranet unificada con indicadores clave para la dirección institucional.</p>
+                <ul class="spec-list">
+                    <li><i class="fas fa-check-circle"></i> Cuadro de mando de matrículas y metas por sede</li>
+                    <li><i class="fas fa-check-circle"></i> Integración ERP Manager/Softland + Sistema Académico U+</li>
+                    <li><i class="fas fa-check-circle"></i> Presupuesto mensual por centro de costo</li>
+                    <li><i class="fas fa-check-circle"></i> Gestión documental con control de acceso por roles</li>
+                    <li><i class="fas fa-check-circle"></i> Indicadores de titulados, toma de ramos y retención</li>
+                    <li><i class="fas fa-check-circle"></i> Portal integrado Moodle + Sistema Contable + RR.HH.</li>
+                </ul>
+            </div>
+            <div class="spec-visual">
+                <div class="spec-img"><i class="fas fa-university"></i></div>
+                <p class="spec-quote">"Quien no posee información, no puede tomar decisiones" — Caso Instituto Profesional Valle Central</p>
+            </div>
+        </div>
+
+        <div class="spec-panel" id="tab-emp">
+            <div class="spec-content" data-aos="fade-right">
+                <h3>Empresas de Servicios y Ventas</h3>
+                <p>Cuando su empresa crece necesita integrar el sistema contable con CRM, fuerzas de venta y análisis de clientes. Publicamos sus datos hacia Internet y apps móviles para que la gerencia tome decisiones en el instante preciso.</p>
+                <ul class="spec-list">
+                    <li><i class="fas fa-check-circle"></i> Integración ERP + CRM en plataforma unificada</li>
+                    <li><i class="fas fa-check-circle"></i> Notificaciones móviles basadas en datos de clientes</li>
+                    <li><i class="fas fa-check-circle"></i> Dashboard de ventas en tiempo real por región</li>
+                    <li><i class="fas fa-check-circle"></i> Análisis predictivo de comportamiento de compra</li>
+                    <li><i class="fas fa-check-circle"></i> Informes automáticos para gerencia</li>
+                    <li><i class="fas fa-check-circle"></i> Implementación y asesoría ERP a medida</li>
+                </ul>
+            </div>
+            <div class="spec-visual">
+                <div class="spec-img"><i class="fas fa-chart-bar"></i></div>
+                <p class="spec-quote">"Imagine notificar a todos sus compradores potenciales en el instante que publica un nuevo producto desde su ERP."</p>
+            </div>
+        </div>
+
+        <div class="spec-panel" id="tab-sal">
+            <div class="spec-content" data-aos="fade-right">
+                <h3>Sector Salud</h3>
+                <p>Las instituciones de salud requieren información crítica disponible en tiempo real. Integramos sus sistemas clínicos, administrativos y de atención para mejorar la calidad del servicio y la toma de decisiones.</p>
+                <ul class="spec-list">
+                    <li><i class="fas fa-check-circle"></i> Dashboards de atención y capacidad instalada</li>
+                    <li><i class="fas fa-check-circle"></i> Integración de sistemas clínicos y administrativos</li>
+                    <li><i class="fas fa-check-circle"></i> Reportes de gestión para dirección médica</li>
+                    <li><i class="fas fa-check-circle"></i> Control presupuestario por área y servicio</li>
+                    <li><i class="fas fa-check-circle"></i> Integración de sistemas clínicos con plataforma web</li>
+                    <li><i class="fas fa-check-circle"></i> Gestión documental y protocolos médicos</li>
+                </ul>
+            </div>
+            <div class="spec-visual">
+                <div class="spec-img"><i class="fas fa-hospital"></i></div>
+                <p class="spec-quote">"Información oportuna, confiable y segura como base para decisiones médico-administrativas de calidad."</p>
+            </div>
+        </div>
+
+        <div class="spec-panel" id="tab-ret">
+            <div class="spec-content" data-aos="fade-right">
+                <h3>Retail y Comercio</h3>
+                <p>El comercio moderno requiere información inmediata sobre ventas, inventario y clientes. Conectamos su punto de venta con sistemas de análisis y apps que mantienen a su equipo siempre un paso adelante.</p>
+                <ul class="spec-list">
+                    <li><i class="fas fa-check-circle"></i> Dashboard de ventas por sucursal y producto</li>
+                    <li><i class="fas fa-check-circle"></i> Dashboard web para equipos de ventas en terreno</li>
+                    <li><i class="fas fa-check-circle"></i> Integración POS + ERP + e-commerce</li>
+                    <li><i class="fas fa-check-circle"></i> Alertas automáticas de stock crítico</li>
+                    <li><i class="fas fa-check-circle"></i> Análisis de comportamiento de clientes</li>
+                    <li><i class="fas fa-check-circle"></i> Notificaciones push a compradores potenciales</li>
+                </ul>
+            </div>
+            <div class="spec-visual">
+                <div class="spec-img"><i class="fas fa-store"></i></div>
+                <p class="spec-quote">"Retailers que toman decisiones basadas en datos en tiempo real aumentan su margen promedio un 18%."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ PROCESS ═══════ -->
+<section class="process">
+    <div class="container">
+        <div class="tc" data-aos="fade-up">
+            <div class="section-tag">Cómo trabajamos</div>
+            <h2 class="section-title">Nuestro proceso</h2>
+            <p class="section-sub">Acompañamos cada proyecto desde el diagnóstico hasta la puesta en marcha, con resultados medibles en cada etapa.</p>
+        </div>
+        <div class="process-steps">
+            <div class="step" data-aos="fade-up" data-aos-delay="80">
+                <div class="step-num">01</div>
+                <h4>Diagnóstico</h4>
+                <p>Analizamos sus sistemas actuales, fuentes de datos y necesidades de información de la gerencia.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="160">
+                <div class="step-num">02</div>
+                <h4>Diseño</h4>
+                <p>Diseñamos la arquitectura de integración, definimos KPIs y maquetamos los dashboards.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="240">
+                <div class="step-num">03</div>
+                <h4>Desarrollo</h4>
+                <p>Construimos con herramientas de última generación usando tecnología propietaria o libre.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="320">
+                <div class="step-num">04</div>
+                <h4>Entrega & Soporte</h4>
+                <p>Implementamos, capacitamos a su equipo y brindamos soporte continuo post-lanzamiento.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CASES ═══════ -->
+<section class="cases" id="casos">
+    <div class="container">
+        <div class="tc" data-aos="fade-up">
+            <div class="section-tag" style="color:var(--orange);">Casos de éxito</div>
+            <h2 class="section-title light">Lo que hemos logrado</h2>
+            <p class="section-sub light">Proyectos reales con resultados medibles que transformaron la gestión de nuestros clientes.</p>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card" data-aos="fade-up" data-aos-delay="80">
+                <span class="case-sector">Educación Superior</span>
+                <h3>Instituto Profesional Valle Central</h3>
+                <p>Integración del ERP Manager y Sistema Académico U+ en la Intranet SIGAD con cuadro de mando de matrículas por sede, presupuesto por centro de costo y gestión documental centralizada.</p>
+                <div class="case-results">
+                    <div class="case-result"><span class="num">2</span><span class="desc">Sistemas integrados</span></div>
+                    <div class="case-result"><span class="num">100%</span><span class="desc">Sin planillas Excel</span></div>
+                    <div class="case-result"><span class="num">+15</span><span class="desc">Sedes monitoreadas</span></div>
+                </div>
+            </div>
+            <div class="case-card" data-aos="fade-up" data-aos-delay="160">
+                <span class="case-sector">Empresa de Servicios</span>
+                <h3>CMI para Fuerza de Ventas</h3>
+                <p>Cuadro de Mando Integral con integración ERP + CRM. Dashboards accesibles desde dispositivos móviles para gerencia y jefes de zona con alertas automáticas en tiempo real.</p>
+                <div class="case-results">
+                    <div class="case-result"><span class="num">+47%</span><span class="desc">Eficiencia operacional</span></div>
+                    <div class="case-result"><span class="num">0</span><span class="desc">Reportes manuales</span></div>
+                    <div class="case-result"><span class="num">Real-time</span><span class="desc">Datos en vivo</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ TECHNOLOGIES ═══════ -->
+<section class="technologies">
+    <div class="container">
+        <div class="tc" data-aos="fade-up">
+            <div class="section-tag">Stack tecnológico</div>
+            <h2 class="section-title">Tecnologías que usamos</h2>
+            <p class="section-sub">Trabajamos con tecnología propietaria y de libre uso, seleccionando siempre la mejor opción para cada proyecto.</p>
+        </div>
+        <div class="tech-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="tech-item"><i class="fab fa-php"></i><span>PHP</span></div>
+            <div class="tech-item"><i class="fab fa-python"></i><span>Python</span></div>
+            <div class="tech-item"><i class="fas fa-database"></i><span>SQL Server</span></div>
+            <div class="tech-item"><i class="fab fa-js"></i><span>JavaScript</span></div>
+            <div class="tech-item"><i class="fab fa-react"></i><span>React</span></div>
+            <div class="tech-item"><i class="fab fa-laravel"></i><span>Laravel</span></div>
+            <div class="tech-item"><i class="fas fa-chart-pie"></i><span>Power BI</span></div>
+            <div class="tech-item"><i class="fab fa-docker"></i><span>Docker</span></div>
+            <div class="tech-item"><i class="fab fa-aws"></i><span>Cloud</span></div>
+            <div class="tech-item"><i class="fas fa-project-diagram"></i><span>ERP</span></div>
+            <div class="tech-item"><i class="fab fa-linux"></i><span>Linux</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CTA BAND ═══════ -->
+<div class="cta-band">
+    <div class="container">
+        <div class="cta-inner" data-aos="zoom-in">
+            <h2>¿Listo para tomar mejores decisiones?</h2>
+            <p>Converse con nuestros expertos y descubra cómo podemos integrar sus sistemas y potenciar su gestión.</p>
+            <a href="#contacto" class="btn-white"><i class="fas fa-rocket"></i> Comenzar ahora</a>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact" id="contacto">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- INFO -->
+            <div data-aos="fade-right">
+                <div class="section-tag">Contacto</div>
+                <h3>¿Listo para transformar su empresa?</h3>
+                <p>Uno de nuestros expertos le mostrará cómo integrar sus sistemas y llevar su gestión al siguiente nivel. Sin compromiso.</p>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="ci-text"><span>Correo electrónico</span><strong>hola@neurus.cl</strong></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-phone"></i></div>
+                        <div class="ci-text"><span>Teléfono / WhatsApp</span><strong>+56 9 9661 6621</strong></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="ci-text"><span>Ubicación</span><strong>Chile</strong></div>
+                    </div>
+                </div>
+                <div class="social-row">
+                    <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <!-- FORM -->
+            <div class="contact-form" data-aos="fade-left">
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" placeholder="Juan García" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Empresa</label>
+                            <input type="text" placeholder="Mi Empresa S.A.">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Correo electrónico *</label>
+                            <input type="email" placeholder="juan@empresa.cl" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" placeholder="+56 9 9661 6621">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio de interés</label>
+                        <select>
+                            <option value="">Seleccione un servicio…</option>
+                            <option>Inteligencia de Negocios / CMI</option>
+                            <option>Intranet Corporativa</option>
+                            <option>Implementación ERP</option>
+                            <option>Ciencia de Datos</option>
+                            <option>Análisis Sistema Educacional</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea placeholder="Cuéntenos sobre su proyecto o necesidad…"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">
+                        <i class="fas fa-paper-plane" style="margin-right:.5rem;"></i> Enviar Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="logo.png" alt="Neurus Tecnología" style="height:55px;"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:var(--orange); font-size:1.4rem; font-weight:900; letter-spacing:3px; margin-bottom:.3rem;">NEURUS<br><span style="font-size:.55rem; letter-spacing:5px; color:#4B5563; font-weight:400;">TECNOLOGÍA</span></div>
+                <p>Asesoría especializada en Inteligencia de Negocios, Ciencia de Datos y Desarrollo de Software. Transformamos su información en ventaja competitiva.</p>
+                <div class="social-row">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios</h4>
+                <ul class="footer-links">
+                    <li><a href="#servicios">Inteligencia de Negocios</a></li>
+                    <li><a href="#servicios">Ciencia de Datos</a></li>
+                    <li><a href="#servicios">Intranet Corporativa</a></li>
+                    <li><a href="#servicios">Implementación ERP</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Industrias</h4>
+                <ul class="footer-links">
+                    <li><a href="#especializaciones">Educación</a></li>
+                    <li><a href="#especializaciones">Empresas</a></li>
+                    <li><a href="#especializaciones">Salud</a></li>
+                    <li><a href="#especializaciones">Retail</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul class="footer-links">
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#casos">Casos de éxito</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 <span>Neurus Tecnología</span>. Todos los derechos reservados.</p>
+            <p>Hecho con <span>♥</span> en Chile</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════ FLOATING BUTTONS ═══════ -->
+<a href="https://wa.me/56966166221" class="wa-btn" target="_blank" rel="noopener" title="Escríbenos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // AOS
+    AOS.init({ duration: 700, once: true, offset: 80 });
+
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', scrollY > 60);
+        topBtn.classList.toggle('show', scrollY > 400);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('open');
+    }
+    document.getElementById('navMenu').addEventListener('click', e => {
+        if (e.target.closest('a')) document.getElementById('navMenu').classList.remove('open');
+    });
+
+    // Particles
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.setProperty('--d',  (Math.random()*8+5) + 's');
+        p.style.setProperty('--dl', (Math.random()*12) + 's');
+        p.style.left  = Math.random()*100 + '%';
+        const sz = Math.random()*4 + 2;
+        p.style.width = p.style.height = sz + 'px';
+        pc.appendChild(p);
+    }
+
+    // Dashboard bars
+    const dc = document.getElementById('dashChart');
+    [38,62,44,80,55,95,48,72,60,88].forEach(h => {
+        const b = document.createElement('div');
+        b.className = 'bar';
+        b.style.height = h + '%';
+        dc.appendChild(b);
+    });
+
+    // Animated counters
+    let counted = false;
+    function runCounters() {
+        if (counted) return;
+        counted = true;
+        document.querySelectorAll('.stat-number').forEach(el => {
+            const target = +el.dataset.target;
+            const isPercent = target === 98;
+            let cur = 0;
+            const step = target / 80;
+            const t = setInterval(() => {
+                cur = Math.min(cur + step, target);
+                el.textContent = Math.round(cur) + (isPercent ? '%' : '+');
+                if (cur >= target) clearInterval(t);
+            }, 20);
+        });
+    }
+    new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) runCounters();
+    }, { threshold: .4 }).observe(document.querySelector('.stats-grid'));
+
+    // Tabs
+    function showTab(id, btn) {
+        document.querySelectorAll('.spec-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.spec-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    // Form
+    function submitForm(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<i class="fas fa-check-circle" style="margin-right:.5rem;"></i> ¡Consulta enviada con éxito!';
+        btn.style.background = 'linear-gradient(135deg,#10B981,#059669)';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:.5rem;"></i> Enviar Consulta';
+            btn.style.background = '';
+            e.target.reset();
+        }, 3500);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+</script>
+</body>
+</html>
